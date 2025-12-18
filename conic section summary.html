@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conic Sections Master Guide</title>
+    <!-- Import Noto Serif for Professional Academic Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --border: #cbd5e1;
+            
+            /* Conic specific colors */
+            --circle-accent: #3b82f6;
+            --ellipse-accent: #8b5cf6;
+            --hyperbola-accent: #ec4899;
+            --parabola-accent: #10b981;
+        }
+
+        body {
+            /* Clean UI font for non-math text */
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+            transition: background-color 0.3s;
+        }
+
+        /* Fit Mode Styles - Hides Scrollbars on Body */
+        body.fit-mode {
+            overflow: hidden;
+            height: 100vh;
+            background-color: #ffffff; /* White background for clean presentation */
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            transition: max-width 0.3s;
+        }
+        
+        body.fit-mode .container {
+            max-width: 100%;
+            height: 100%;
+            margin: 0;
+        }
+
+        /* Header Styling */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+            color: #0f172a;
+        }
+
+        p.subtitle {
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        /* Filter Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px; /* Reduced from 25px to 10px (40%) */
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 5px 14px; 
+            border-radius: 14px; 
+            cursor: pointer;
+            font-weight: 600;
+            color: #64748b;
+            transition: all 0.2s ease;
+            font-size: 0.65rem; 
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .btn:hover {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Floating Fit Button Styles - Repositioned to Top Right */
+        .btn-fit {
+            position: fixed;
+            top: 20px;          /* Changed from bottom to top */
+            right: 20px;        /* Align to right edge */
+            z-index: 1000;      /* Ensure it sits above content */
+            background-color: #1e293b; 
+            color: white;
+            border: none;
+            padding: 10px 20px; /* Slightly refined size for header area */
+            border-radius: 50px; 
+            cursor: pointer;
+            font-weight: 600;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 0.8rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.95; /* Slight transparency until hover */
+        }
+
+        .btn-fit:hover {
+            background-color: #0f172a;
+            transform: translateY(1px); /* Subtle press effect instead of lift */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            opacity: 1;
+        }
+
+        .btn-fit.active {
+            background-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Table Architecture */
+        .table-wrapper {
+            background: var(--surface);
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        /* Remove wrapper chrome in fit mode */
+        body.fit-mode .table-wrapper {
+            border: none;
+            box-shadow: none;
+            border-radius: 0;
+            background: transparent;
+            height: calc(100vh - 80px); /* Subtract header/controls height */
+            display: flex;
+            justify-content: center; /* Center horizontally */
+            align-items: flex-start;
+        }
+
+        .scroll-container {
+            overflow-x: auto;
+            overflow-y: auto;
+            max-width: 100%;
+            max-height: 80vh; 
+            position: relative;
+            scrollbar-color: #cbd5e1 #f1f5f9;
+            scrollbar-width: thin;
+            transform-origin: top center; /* Scale from top center */
+            transition: transform 0.3s ease;
+        }
+        
+        /* Disable scroll in fit mode */
+        body.fit-mode .scroll-container {
+            overflow: visible;
+            max-height: none;
+            max-width: none;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        .scroll-container::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        .scroll-container::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 5px;
+            border: 2px solid #f1f5f9;
+        }
+        .scroll-container::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate; 
+            border-spacing: 0;
+            min-width: 1200px; 
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            border-right: 1px solid var(--border); 
+            vertical-align: middle;
+            background-clip: padding-box;
+        }
+
+        td:last-child, th:last-child {
+            border-right: none;
+        }
+
+        /* --- STICKY HEADER SYSTEM --- */
+        
+        thead tr:first-child th {
+            position: sticky;
+            top: 0;
+            background: #f8fafc;
+            z-index: 50;
+            padding-top: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        thead tr:nth-child(2) th {
+            position: sticky;
+            background: #f1f5f9;
+            z-index: 40;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            padding: 10px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .sticky-row td {
+            position: sticky;
+            background: #ffffff;
+            z-index: 30;
+            border-bottom: 2px solid var(--border);
+            box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+
+        tbody td:first-child {
+            position: sticky;
+            left: 0;
+            background: #f8fafc;
+            z-index: 20;
+            font-weight: 700;
+            text-align: left;
+            border-right: 2px solid var(--border);
+            color: #475569;
+            min-width: 160px;
+            box-shadow: 2px 0 4px -1px rgba(0,0,0,0.05);
+        }
+        
+        thead tr:first-child th:first-child {
+            position: sticky;
+            left: 0;
+            top: 0;
+            z-index: 55; 
+            background: #f8fafc;
+            border-right: 2px solid var(--border);
+        }
+        
+        .sticky-row td:first-child {
+            z-index: 35;
+            background: #f8fafc;
+            border-right: 2px solid var(--border);
+        }
+
+        /* Utility class to disable sticky positioning during fit-mode */
+        .no-sticky {
+            position: static !important;
+            box-shadow: none !important;
+            z-index: auto !important;
+        }
+
+        thead tr:first-child th:nth-child(2) { border-top: 4px solid var(--circle-accent); color: var(--circle-accent); }
+        thead tr:first-child th:nth-child(3) { border-top: 4px solid var(--ellipse-accent); color: var(--ellipse-accent); }
+        thead tr:first-child th:nth-child(4) { border-top: 4px solid var(--hyperbola-accent); color: var(--hyperbola-accent); }
+        thead tr:first-child th:nth-child(5) { border-top: 4px solid var(--parabola-accent); color: var(--parabola-accent); }
+
+        tbody tr:hover td { background-color: #f1f5f9; }
+        .sticky-row:hover td { background-color: #ffffff; }
+        .sticky-row:hover td:first-child { background-color: #f8fafc; }
+        tbody tr:hover td:first-child { background-color: #e2e8f0; }
+
+        .section-header td {
+            background-color: #e2e8f0;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #334155;
+            text-align: left;
+            padding: 10px 16px;
+        }
+
+        /* --- MATH STYLING --- */
+        .math {
+            font-family: 'Noto Serif', serif;
+            font-weight: 500;
+            font-size: 1.25rem; 
+            font-style: normal;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center; 
+            justify-content: center;
+            gap: 2px;
+            line-height: 1.1; 
+        }
+        
+        .math i, .math em {
+            font-style: italic;
+            font-family: 'Noto Serif', serif;
+            font-weight: 600;
+            margin-right: 1px;
+        }
+
+        .math .op { margin: 0 4px; font-weight: 400; }
+
+        .math sup {
+            font-size: 0.7em; 
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline;
+            top: -0.5em; 
+            margin-left: 1px; 
+            font-weight: 600;
+        }
+
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 5px;
+            font-size: 0.9em; 
+        }
+        .frac > span { padding: 1px 2px; }
+        .frac span.bottom {
+            border-top: 1.5px solid currentColor;
+            width: 100%;
+            text-align: center;
+            padding-top: 2px;
+            display: block;
+        }
+        .frac span.symbol { display: none; }
+
+        .sqrt {
+            display: inline-flex;
+            align-items: stretch;
+            margin-right: 2px;
+        }
+        .sqrt-symbol {
+            font-size: 1.1em;
+            line-height: 1;
+            font-family: 'Noto Serif', serif;
+            transform: scaleY(1.1); 
+            padding-right: 1px;
+        }
+        .sqrt-content {
+            border-top: 1.5px solid currentColor;
+            padding-top: 1px;
+            margin-top: 0.35em; 
+            font-size: 0.95em;
+        }
+
+        .general-note {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 1.1rem; /* Increased size to 130% */
+            color: #64748b;
+            margin-top: 6px;
+            line-height: 1.3;
+        }
+        
+        td[colspan] { background-color: #fdfdfd; color: #555; }
+
+        .shape-icon {
+            width: 140px; 
+            height: 140px;
+            display: block;
+            margin: 0 auto;
+        }
+        .axis {
+            stroke: #cbd5e1;
+            stroke-width: 1;
+            stroke-dasharray: 4, 3;
+            vector-effect: non-scaling-stroke; 
+        }
+        .svg-label {
+            font-size: 12px;
+            fill: #334155;
+            font-family: sans-serif;
+            font-weight: bold;
+        }
+        .svg-line { stroke-width: 1; stroke: #475569; }
+        .svg-point { fill: #1e293b; }
+        .svg-dim {
+            stroke: #64748b;
+            stroke-width: 1;
+            marker-end: url(#arrow);
+            marker-start: url(#arrow);
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .hidden { display: none; }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .controls, header p, footer, .btn-fit { display: none; } /* Hide new button on print */
+            .table-wrapper { box-shadow: none; border: 1px solid #000; overflow: visible; }
+            .scroll-container { max-height: none; overflow: visible; }
+            table { min-width: 100%; border-collapse: collapse; }
+            th, td { page-break-inside: avoid; border: 1px solid #000 !important; color: #000; }
+            .shape-icon { break-inside: avoid; }
+            thead tr:first-child th:nth-child(2) { color: #000; border-top: 2px solid #000; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header Removed as requested -->
+    
+    <div class="controls">
+        <button class="btn active" onclick="filterTable('all', this)">Show All</button>
+        <button class="btn" onclick="filterTable('standard', this)">Standard Form</button>
+        <button class="btn" onclick="filterTable('general', this)">General Form</button>
+        <!-- Fit button removed from here -->
+    </div>
+
+    <svg width="0" height="0" style="position: absolute; pointer-events: none;">
+        <defs>
+            <marker id="arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L6,3 z" fill="#64748b" />
+            </marker>
+        </defs>
+    </svg>
+
+    <div class="table-wrapper">
+        <div class="scroll-container">
+            <table id="masterTable">
+                <thead>
+                    <tr>
+                        <th rowspan="2">Feature</th>
+                        <th rowspan="2">Circle</th>
+                        <th colspan="2">Ellipse</th>
+                        <th colspan="2">Hyperbola</th>
+                        <th colspan="2">Parabola</th>
+                    </tr>
+                    <tr>
+                        <th class="sticky-sub">Horizontal</th>
+                        <th class="sticky-sub">Vertical</th>
+                        <th class="sticky-sub">Horizontal</th>
+                        <th class="sticky-sub">Vertical</th>
+                        <th class="sticky-sub">Vertical</th>
+                        <th class="sticky-sub">Horizontal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- === VISUALS (NOW STICKY) === -->
+                    <tr class="row-standard sticky-row" data-type="standard">
+                        <td>Shape Detail</td>
+                        <!-- Circle -->
+                        <td>
+                            <svg viewBox="0 0 140 140" class="shape-icon">
+                                <line x1="70" y1="10" x2="70" y2="130" class="axis"/>
+                                <line x1="10" y1="70" x2="130" y2="70" class="axis"/>
+                                <circle cx="70" cy="70" r="50" fill="none" stroke="var(--circle-accent)" stroke-width="2"/>
+                                <!-- Radius -->
+                                <line x1="70" y1="70" x2="105" y2="35" stroke="#334155" stroke-width="1.5"/>
+                                <text x="90" y="48" class="svg-label">r</text>
+                                <!-- Center -->
+                                <circle cx="70" cy="70" r="2" class="svg-point"/>
+                                <text x="73" y="82" class="svg-label">C(h,k)</text>
+                            </svg>
+                        </td>
+                        
+                        <!-- Ellipse Horizontal -->
+                        <td>
+                            <svg viewBox="0 0 140 140" class="shape-icon">
+                                <line x1="70" y1="10" x2="70" y2="130" class="axis"/>
+                                <line x1="10" y1="70" x2="130" y2="70" class="axis"/>
+                                <ellipse cx="70" cy="70" rx="55" ry="35" fill="none" stroke="var(--ellipse-accent)" stroke-width="2"/>
+                                <!-- a label -->
+                                <line x1="70" y1="75" x2="125" y2="75" class="svg-line"/>
+                                <text x="95" y="88" class="svg-label">a</text>
+                                <!-- b label -->
+                                <line x1="65" y1="70" x2="65" y2="35" class="svg-line"/>
+                                <text x="50" y="55" class="svg-label">b</text>
+                                <!-- Focus -->
+                                <circle cx="105" cy="70" r="2" class="svg-point"/>
+                                <text x="103" y="65" class="svg-label">F</text>
+                                <!-- Center -->
+                                <text x="72" y="82" class="svg-label">C</text>
+                            </svg>
+                        </td>
+                        
+                        <!-- Ellipse Vertical -->
+                        <td>
+                            <svg viewBox="0 0 140 140" class="shape-icon">
+                                <line x1="70" y1="10" x2="70" y2="130" class="axis"/>
+                                <line x1="10" y1="70" x2="130" y2="70" class="axis"/>
+                                <ellipse cx="70" cy="70" rx="35" ry="55" fill="none" stroke="var(--ellipse-accent)" stroke-width="2"/>
+                                <!-- a label (major, vertical now) -->
+                                <line x1="75" y1="70" x2="75" y2="15" class="svg-line"/>
+                                <text x="80" y="45" class="svg-label">a</text>
+                                <!-- b label (minor) -->
+                                <line x1="70" y1="65" x2="105" y2="65" class="svg-line"/>
+                                <text x="85" y="60" class="svg-label">b</text>
+                                <!-- Focus -->
+                                <circle cx="70" cy="30" r="2" class="svg-point"/>
+                                <text x="55" y="32" class="svg-label">F</text>
+                            </svg>
+                        </td>
+
+                        <!-- Hyperbola Horizontal -->
+                        <td>
+                            <svg viewBox="0 0 140 140" class="shape-icon">
+                                <line x1="70" y1="10" x2="70" y2="130" class="axis"/>
+                                <line x1="10" y1="70" x2="130" y2="70" class="axis"/>
+                                <!-- Curves -->
+                                <path d="M 50 30 Q 80 70 50 110" fill="none" stroke="var(--hyperbola-accent)" stroke-width="2" />
+                                <path d="M 90 30 Q 60 70 90 110" fill="none" stroke="var(--hyperbola-accent)" stroke-width="2" />
+                                <!-- Vertex V -->
+                                <circle cx="80" cy="70" r="2" class="svg-point"/>
+                                <text x="78" y="65" class="svg-label" style="font-size:10px">V</text>
+                                <!-- Focus F -->
+                                <circle cx="100" cy="70" r="2" class="svg-point"/>
+                                <text x="98" y="65" class="svg-label" style="font-size:10px">F</text>
+                                <!-- Distance a -->
+                                <line x1="70" y1="80" x2="80" y2="80" class="svg-line"/>
+                                <text x="72" y="92" class="svg-label" style="font-size:10px">a</text>
+                                <!-- Distance c -->
+                                <line x1="70" y1="95" x2="100" y2="95" class="svg-line"/>
+                                <text x="82" y="108" class="svg-label" style="font-size:10px">c</text>
+                            </svg>
+                        </td>
+                        
+                        <!-- Hyperbola Vertical -->
+                        <td>
+                            <svg viewBox="0 0 140 140" class="shape-icon">
+                                <line x1="70" y1="10" x2="70" y2="130" class="axis"/>
+                                <line x1="10" y1="70" x2="130" y2="70" class="axis"/>
+                                <!-- Curves -->
+                                <path d="M 30 50 Q 70 80 110 50" fill="none" stroke="var(--hyperbola-accent)" stroke-width="2" />
+                                <path d="M 30 90 Q 70 60 110 90" fill="none" stroke="var(--hyperbola-accent)" stroke-width="2" />
+                                <!-- Vertex V -->
+                                <circle cx="70" cy="60" r="2" class="svg-point"/>
+                                <text x="75" y="62" class="svg-label" style="font-size:10px">V</text>
+                                <!-- Focus F -->
+                                <circle cx="70" cy="40" r="2" class="svg-point"/>
+                                <text x="75" y="42" class="svg-label" style="font-size:10px">F</text>
+                                <!-- a -->
+                                <line x1="60" y1="70" x2="60" y2="60" class="svg-line"/>
+                                <text x="50" y="68" class="svg-label" style="font-size:10px">a</text>
+                            </svg>
+                        </td>
+
+                        <!-- Parabola Vertical -->
+                        <td>
+                            <svg viewBox="0 0 140 140" class="shape-icon">
+                                <line x1="70" y1="10" x2="70" y2="130" class="axis"/>
+                                <line x1="10" y1="70" x2="130" y2="70" class="axis"/>
+                                <!-- Curve -->
+                                <path d="M 30 40 Q 70 120 110 40" fill="none" stroke="var(--parabola-accent)" stroke-width="2" />
+                                <!-- Vertex -->
+                                <circle cx="70" cy="80" r="2" class="svg-point"/>
+                                <text x="75" y="85" class="svg-label" style="font-size:10px">V</text>
+                                <!-- Focus -->
+                                <circle cx="70" cy="60" r="2" class="svg-point"/>
+                                <text x="75" y="60" class="svg-label" style="font-size:10px">F</text>
+                                <!-- c label -->
+                                <line x1="65" y1="80" x2="65" y2="60" class="svg-line"/>
+                                <text x="55" y="75" class="svg-label" style="font-size:10px">c</text>
+                                <!-- Directrix -->
+                                <line x1="30" y1="100" x2="110" y2="100" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2"/>
+                                <text x="115" y="105" class="svg-label" style="fill:#ef4444; font-size:10px">Dir</text>
+                                <!-- Latus Rectum -->
+                                <line x1="42" y1="60" x2="98" y2="60" stroke="#64748b" stroke-width="1" stroke-dasharray="1,2"/>
+                                <text x="100" y="55" class="svg-label" style="font-size:9px">LR=4c</text>
+                            </svg>
+                        </td>
+                        
+                        <!-- Parabola Horizontal -->
+                        <td>
+                            <svg viewBox="0 0 140 140" class="shape-icon">
+                                <line x1="70" y1="10" x2="70" y2="130" class="axis"/>
+                                <line x1="10" y1="70" x2="130" y2="70" class="axis"/>
+                                <!-- Curve -->
+                                <path d="M 40 30 Q 120 70 40 110" fill="none" stroke="var(--parabola-accent)" stroke-width="2" />
+                                <!-- Vertex -->
+                                <circle cx="60" cy="70" r="2" class="svg-point"/>
+                                <text x="50" y="80" class="svg-label" style="font-size:10px">V</text>
+                                <!-- Focus -->
+                                <circle cx="80" cy="70" r="2" class="svg-point"/>
+                                <text x="78" y="65" class="svg-label" style="font-size:10px">F</text>
+                                <!-- c label -->
+                                <line x1="60" y1="75" x2="80" y2="75" class="svg-line"/>
+                                <text x="66" y="88" class="svg-label" style="font-size:10px">c</text>
+                                <!-- Directrix -->
+                                <line x1="40" y1="30" x2="40" y2="110" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2"/>
+                            </svg>
+                        </td>
+                    </tr>
+
+                    <!-- === STANDARD FORM SECTION === -->
+                    <tr class="section-header row-standard" data-type="standard">
+                        <td colspan="8">Standard Form Properties</td>
+                    </tr>
+
+                    <tr class="row-standard" data-type="standard">
+                        <td>Standard Equation</td>
+                        <td><div class="math">(<i>x</i><span class="op">-</span><i>h</i>)<sup>2</sup> <span class="op">+</span> (<i>y</i><span class="op">-</span><i>k</i>)<sup>2</sup> <span class="op">=</span> <i>r</i><sup>2</sup></div></td>
+                        <td><div class="math"><div class="frac"><span>(<i>x</i><span class="op">-</span><i>h</i>)<sup>2</sup></span><span class="bottom"><i>a</i><sup>2</sup></span></div> <span class="op">+</span> <div class="frac"><span>(<i>y</i><span class="op">-</span><i>k</i>)<sup>2</sup></span><span class="bottom"><i>b</i><sup>2</sup></span></div> <span class="op">=</span> 1</div></td>
+                        <td><div class="math"><div class="frac"><span>(<i>x</i><span class="op">-</span><i>h</i>)<sup>2</sup></span><span class="bottom"><i>b</i><sup>2</sup></span></div> <span class="op">+</span> <div class="frac"><span>(<i>y</i><span class="op">-</span><i>k</i>)<sup>2</sup></span><span class="bottom"><i>a</i><sup>2</sup></span></div> <span class="op">=</span> 1</div></td>
+                        <td><div class="math"><div class="frac"><span>(<i>x</i><span class="op">-</span><i>h</i>)<sup>2</sup></span><span class="bottom"><i>a</i><sup>2</sup></span></div> <span class="op">-</span> <div class="frac"><span>(<i>y</i><span class="op">-</span><i>k</i>)<sup>2</sup></span><span class="bottom"><i>b</i><sup>2</sup></span></div> <span class="op">=</span> 1</div></td>
+                        <td><div class="math"><div class="frac"><span>(<i>y</i><span class="op">-</span><i>k</i>)<sup>2</sup></span><span class="bottom"><i>a</i><sup>2</sup></span></div> <span class="op">-</span> <div class="frac"><span>(<i>x</i><span class="op">-</span><i>h</i>)<sup>2</sup></span><span class="bottom"><i>b</i><sup>2</sup></span></div> <span class="op">=</span> 1</div></td>
+                        <td><div class="math">(<i>x</i><span class="op">-</span><i>h</i>)<sup>2</sup> <span class="op">=</span> 4<i>c</i>(<i>y</i><span class="op">-</span><i>k</i>)</div></td>
+                        <td><div class="math">(<i>y</i><span class="op">-</span><i>k</i>)<sup>2</sup> <span class="op">=</span> 4<i>c</i>(<i>x</i><span class="op">-</span><i>h</i>)</div></td>
+                    </tr>
+
+                    <tr class="row-standard" data-type="standard">
+                        <td>Center / Vertex</td>
+                        <td>Center (<i>h</i>, <i>k</i>)</td>
+                        <td colspan="2">Center (<i>h</i>, <i>k</i>)</td>
+                        <td colspan="2">Center (<i>h</i>, <i>k</i>)</td>
+                        <td colspan="2">Vertex (<i>h</i>, <i>k</i>)</td>
+                    </tr>
+
+                    <tr class="row-standard" data-type="standard">
+                        <td>Sub Axis / Variables</td>
+                        <td>Radius = <i>r</i></td>
+                        <td colspan="2"><div class="math"><i>c</i><sup>2</sup> <span class="op">=</span> <i>a</i><sup>2</sup> <span class="op">-</span> <i>b</i><sup>2</sup></div></td>
+                        <td colspan="2"><div class="math"><i>c</i><sup>2</sup> <span class="op">=</span> <i>a</i><sup>2</sup> <span class="op">+</span> <i>b</i><sup>2</sup></div></td>
+                        <td colspan="2"><i>c</i> = dist(Vertex, Focus)</td>
+                    </tr>
+
+                    <tr class="row-standard" data-type="standard">
+                        <td>Latus Rectum</td>
+                        <td>Diameter (2<i>r</i>)</td>
+                        <td colspan="2"><div class="math"><div class="frac"><span>2<i>b</i><sup>2</sup></span><span class="bottom"><i>a</i></span></div></div></td>
+                        <td colspan="2"><div class="math"><div class="frac"><span>2<i>b</i><sup>2</sup></span><span class="bottom"><i>a</i></span></div></div></td>
+                        <td colspan="2"><div class="math">|4<i>c</i>|</div></td>
+                    </tr>
+
+                    <tr class="row-standard" data-type="standard">
+                        <td>Focus</td>
+                        <td>Center (<i>h</i>, <i>k</i>)</td>
+                        <td><div class="math">(<i>h</i>±<i>c</i>, <i>k</i>)</div></td>
+                        <td><div class="math">(<i>h</i>, <i>k</i>±<i>c</i>)</div></td>
+                        <td><div class="math">(<i>h</i>±<i>c</i>, <i>k</i>)</div></td>
+                        <td><div class="math">(<i>h</i>, <i>k</i>±<i>c</i>)</div></td>
+                        <td><div class="math">(<i>h</i>, <i>k</i><span class="op">+</span><i>c</i>)</div></td>
+                        <td><div class="math">(<i>h</i><span class="op">+</span><i>c</i>, <i>k</i>)</div></td>
+                    </tr>
+
+                    <tr class="row-standard" data-type="standard">
+                        <td>Directrix</td>
+                        <td>N/A</td>
+                        <td><div class="math"><i>x</i> <span class="op">=</span> <i>h</i> ± <div class="frac"><span><i>a</i><sup>2</sup></span><span class="bottom"><i>c</i></span></div></div></td>
+                        <td><div class="math"><i>y</i> <span class="op">=</span> <i>k</i> ± <div class="frac"><span><i>a</i><sup>2</sup></span><span class="bottom"><i>c</i></span></div></div></td>
+                        <td><div class="math"><i>x</i> <span class="op">=</span> <i>h</i> ± <div class="frac"><span><i>a</i><sup>2</sup></span><span class="bottom"><i>c</i></span></div></div></td>
+                        <td><div class="math"><i>y</i> <span class="op">=</span> <i>k</i> ± <div class="frac"><span><i>a</i><sup>2</sup></span><span class="bottom"><i>c</i></span></div></div></td>
+                        <td><div class="math"><i>y</i> <span class="op">=</span> <i>k</i> <span class="op">-</span> <i>c</i></div></td>
+                        <td><div class="math"><i>x</i> <span class="op">=</span> <i>h</i> <span class="op">-</span> <i>c</i></div></td>
+                    </tr>
+
+                    <tr class="row-standard" data-type="standard">
+                        <td>Asymptotes</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td><div class="math"><i>y</i><span class="op">-</span><i>k</i> <span class="op">=</span> ±<div class="frac"><span><i>b</i></span><span class="bottom"><i>a</i></span></div>(<i>x</i><span class="op">-</span><i>h</i>)</div></td>
+                        <td><div class="math"><i>y</i><span class="op">-</span><i>k</i> <span class="op">=</span> ±<div class="frac"><span><i>a</i></span><span class="bottom"><i>b</i></span></div>(<i>x</i><span class="op">-</span><i>h</i>)</div></td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+
+                    <tr class="row-standard" data-type="standard">
+                        <td>Eccentricity (<i>e</i>)</td>
+                        <td><div class="math"><i>e</i> <span class="op">=</span> 0</div></td>
+                        <td colspan="2"><div class="math">0 <span class="op">&lt;</span> <i>e</i> <span class="op">&lt;</span> 1</div> <small class="math">(<i>e</i> <span class="op">=</span> <div class="frac"><span><i>c</i></span><span class="bottom"><i>a</i></span></div>)</small></td>
+                        <td colspan="2"><div class="math"><i>e</i> <span class="op">&gt;</span> 1</div> <small class="math">(<i>e</i> <span class="op">=</span> <div class="frac"><span><i>c</i></span><span class="bottom"><i>a</i></span></div>)</small></td>
+                        <td colspan="2"><div class="math"><i>e</i> <span class="op">=</span> 1</div></td>
+                    </tr>
+
+                    <!-- === GENERAL FORM SECTION === -->
+                    <tr class="section-header row-general" data-type="general">
+                        <td colspan="8" style="border-top: 2px solid #cbd5e1;">General Form Properties (<i>Ax</i>² + <i>By</i>² + <i>Dx</i> + <i>Ey</i> + <i>F</i> = 0)</td>
+                    </tr>
+
+                    <tr class="row-general" data-type="general">
+                        <td>General Equation</td>
+                        <!-- Circle -->
+                        <td>
+                            <div class="math" style="font-size: 92%;"><i>x</i><sup>2</sup> <span class="op">+</span> <i>y</i><sup>2</sup> <span class="op">+</span> <i>Dx</i> <span class="op">+</span> <i>Ey</i> <span class="op">+</span> <i>F</i> <span class="op">=</span> 0</div>
+                            <div class="general-note">A = B</div>
+                        </td>
+                        
+                        <!-- Ellipse Horizontal -->
+                        <td>
+                            <div class="math" style="font-size: 92%;"><i>Ax</i><sup>2</sup> <span class="op">+</span> <i>By</i><sup>2</sup> <span class="op">+</span> <i>Dx</i> <span class="op">+</span> <i>Ey</i> <span class="op">+</span> <i>F</i> <span class="op">=</span> 0</div>
+                            <div class="general-note"><i>A</i> &lt; <i>B</i></div>
+                        </td>
+                        <!-- Ellipse Vertical -->
+                        <td>
+                            <div class="math" style="font-size: 92%;"><i>Ax</i><sup>2</sup> <span class="op">+</span> <i>By</i><sup>2</sup> <span class="op">+</span> <i>Dx</i> <span class="op">+</span> <i>Ey</i> <span class="op">+</span> <i>F</i> <span class="op">=</span> 0</div>
+                            <div class="general-note"><i>A</i> &gt; <i>B</i></div>
+                        </td>
+                        
+                        <!-- Hyperbola Horizontal -->
+                        <td>
+                            <div class="math" style="font-size: 92%;"><i>Ax</i><sup>2</sup> <span class="op">-</span> <i>By</i><sup>2</sup> <span class="op">+</span> <i>Dx</i> <span class="op">+</span> <i>Ey</i> <span class="op">+</span> <i>F</i> <span class="op">=</span> 0</div>
+                            <div class="general-note"><i>x</i><sup>2</sup> is positive</div>
+                        </td>
+                        <!-- Hyperbola Vertical -->
+                        <td>
+                            <div class="math" style="font-size: 92%;"><i>By</i><sup>2</sup> <span class="op">-</span> <i>Ax</i><sup>2</sup> <span class="op">+</span> <i>Dx</i> <span class="op">+</span> <i>Ey</i> <span class="op">+</span> <i>F</i> <span class="op">=</span> 0</div>
+                            <div class="general-note"><i>y</i><sup>2</sup> is positive</div>
+                        </td>
+
+                        <!-- Parabola Vertical -->
+                        <td>
+                            <div class="math" style="font-size: 92%;"><i>Ax</i><sup>2</sup> <span class="op">+</span> <i>Dx</i> <span class="op">+</span> <i>Ey</i> <span class="op">+</span> <i>F</i> <span class="op">=</span> 0</div>
+                            <div class="general-note"><i>B</i> = 0</div>
+                        </td>
+                        <!-- Parabola Horizontal -->
+                        <td>
+                            <div class="math" style="font-size: 92%;"><i>By</i><sup>2</sup> <span class="op">+</span> <i>Dx</i> <span class="op">+</span> <i>Ey</i> <span class="op">+</span> <i>F</i> <span class="op">=</span> 0</div>
+                            <div class="general-note"><i>A</i> = 0</div>
+                        </td>
+                    </tr>
+
+                    <tr class="row-general" data-type="general">
+                        <td>Center (General)</td>
+                        <td><div class="math">(-<div class="frac"><span><i>D</i></span><span class="bottom">2</span></div>, -<div class="frac"><span><i>E</i></span><span class="bottom">2</span></div>)</div></td>
+                        <td colspan="2"><div class="math">(-<div class="frac"><span><i>D</i></span><span class="bottom">2<i>A</i></span></div>, -<div class="frac"><span><i>E</i></span><span class="bottom">2<i>B</i></span></div>)</div></td>
+                        <td colspan="2"><div class="math">(-<div class="frac"><span><i>D</i></span><span class="bottom">2<i>A</i></span></div>, -<div class="frac"><span><i>E</i></span><span class="bottom">2<i>B</i></span></div>)</div></td>
+                        <td colspan="2">
+                            <div class="general-note">Vert: <i>h</i> = -<div class="frac"><span><i>D</i></span><span class="bottom">2<i>A</i></span></div></div>
+                            <div class="general-note">Horiz: <i>k</i> = -<div class="frac"><span><i>E</i></span><span class="bottom">2<i>B</i></span></div></div>
+                        </td>
+                    </tr>
+
+                    <tr class="row-general" data-type="general">
+                        <td>Sub Axis / Const</td>
+                        <td>
+                            <div class="math">
+                                <i>r</i> <span class="op">=</span> <div class="frac"><span>1</span><span class="bottom">2</span></div>
+                                <span class="sqrt">
+                                    <span class="sqrt-symbol">√</span>
+                                    <span class="sqrt-content"><i>D</i><sup>2</sup> <span class="op">+</span> <i>E</i><sup>2</sup> <span class="op">-</span> 4<i>F</i></span>
+                                </span>
+                            </div>
+                        </td>
+                        <td colspan="2"><div class="general-note">Complete Square to find <i>a</i>, <i>b</i></div></td>
+                        <td colspan="2"><div class="general-note">Complete Square to find <i>a</i>, <i>b</i></div></td>
+                        <td colspan="2"><div class="general-note">Complete Square to find <i>c</i></div></td>
+                    </tr>
+
+                    <tr class="row-general" data-type="general">
+                        <td>Latus Rectum (Gen)</td>
+                        <td><div class="math">2<i>r</i></div></td>
+                        <td colspan="2"><div class="general-note">Find <i>a</i>, <i>b</i> first</div></td>
+                        <td colspan="2"><div class="general-note">Find <i>a</i>, <i>b</i> first</div></td>
+                        <td colspan="2"><div class="general-note">Find <i>c</i> first</div></td>
+                    </tr>
+
+                    <tr class="row-general" data-type="general">
+                        <td>Focus (Gen)</td>
+                        <td>Center</td>
+                        <td colspan="2"><div class="general-note">Convert to Standard</div></td>
+                        <td colspan="2"><div class="general-note">Convert to Standard</div></td>
+                        <td colspan="2"><div class="general-note">Convert to Standard</div></td>
+                    </tr>
+
+                    <tr class="row-general" data-type="general">
+                        <td>Directrix (Gen)</td>
+                        <td>—</td>
+                        <td colspan="2"><div class="general-note">Convert to Standard</div></td>
+                        <td colspan="2"><div class="general-note">Convert to Standard</div></td>
+                        <td colspan="2"><div class="general-note">Convert to Standard</div></td>
+                    </tr>
+
+                    <tr class="row-general" data-type="general">
+                        <td>Asymptotes (Gen)</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td colspan="2"><div class="general-note">Convert to Standard</div></td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+
+                     <tr class="row-general" data-type="general">
+                        <td>Eccentricity (Gen)</td>
+                        <td>0</td>
+                        <td colspan="2"><div class="general-note">Find <i>a</i>, <i>c</i> first</div></td>
+                        <td colspan="2"><div class="general-note">Find <i>a</i>, <i>c</i> first</div></td>
+                        <td colspan="2">1</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Floating Fit Button -->
+    <button class="btn-fit" onclick="toggleFit(this)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+        </svg>
+        Fit to Screen (16:9)
+    </button>
+
+    <footer>
+        <p>Tip: For General Forms (except Circle), the most reliable method is to complete the square to convert to Standard Form.</p>
+    </footer>
+</div>
+
+<script>
+    function filterTable(category, btn) {
+        // Update Buttons
+        document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+        if(btn) btn.classList.add('active');
+
+        // Filter Rows
+        const rows = document.querySelectorAll('tbody tr');
+        
+        rows.forEach(row => {
+            if (category === 'all') {
+                row.classList.remove('hidden');
+            } else {
+                // If filtering for "standard", show visual row + section header + standard rows
+                if (category === 'standard') {
+                    if (row.classList.contains('row-standard')) {
+                        row.classList.remove('hidden');
+                    } else {
+                        row.classList.add('hidden');
+                    }
+                }
+                // If filtering for "general", show section header + general rows
+                else if (category === 'general') {
+                    if (row.classList.contains('row-general')) {
+                        row.classList.remove('hidden');
+                    } else {
+                        row.classList.add('hidden');
+                    }
+                }
+            }
+        });
+        
+        // Recalculate fit if active, or stickies
+        if(isFit) {
+            isFit = false; 
+            toggleFit(document.querySelector('button[onclick="toggleFit(this)"]'));
+        } else {
+            adjustStickyHeaders();
+        }
+    }
+
+    // Dynamic Sticky Header Height Calculation
+    function adjustStickyHeaders() {
+        if(isFit) return; 
+
+        const row1 = document.querySelector('thead tr:first-child th:nth-child(3)'); 
+        const row2 = document.querySelector('thead tr:nth-child(2) th');
+        
+        if(row1 && row2) {
+            const h1 = row1.offsetHeight;
+            const h2 = row2.offsetHeight;
+            
+            const subHeaders = document.querySelectorAll('.sticky-sub');
+            subHeaders.forEach(th => {
+                th.style.top = h1 + 'px'; 
+                th.style.position = 'sticky'; 
+            });
+
+            const stickyRowCells = document.querySelectorAll('.sticky-row td');
+            const totalHeaderHeight = h1 + h2;
+            
+            stickyRowCells.forEach(td => {
+                td.style.top = totalHeaderHeight + 'px';
+                td.style.position = 'sticky'; 
+            });
+            
+            // Restore sticky on other elements just in case
+            const stickies = document.querySelectorAll('th, td');
+            stickies.forEach(el => el.classList.remove('no-sticky'));
+        }
+    }
+
+    // --- ROBUST FIT TO SCREEN LOGIC ---
+    let isFit = false;
+    
+    function toggleFit(btn, forceRecalc = false) {
+        const container = document.querySelector('.container');
+        const scrollContainer = document.querySelector('.scroll-container');
+        const table = document.getElementById('masterTable');
+        
+        const isFitMode = document.body.classList.contains('fit-mode');
+        
+        if (!isFitMode || forceRecalc) {
+            // --- ENABLE FIT MODE ---
+            document.body.classList.add('fit-mode');
+            container.classList.add('fit-active');
+            if(btn && !forceRecalc) {
+                btn.classList.add('active');
+                btn.innerHTML = `
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
+                    Reset View
+                `;
+            }
+
+            // 1. Reset transforms to get natural size
+            scrollContainer.style.transform = 'none';
+            scrollContainer.style.width = 'auto';
+            scrollContainer.style.marginLeft = '0';
+            
+            // 2. Disable Sticky Positioning (Critical for scaling)
+            const stickies = document.querySelectorAll('th, td');
+            stickies.forEach(el => el.classList.add('no-sticky'));
+
+            // 3. Calculate Available Space
+            // Use full window dimensions minus small safety padding
+            const padding = 20; 
+            const availableWidth = window.innerWidth - (padding * 2);
+            
+            // Measure header/controls height to subtract
+            const controlsRect = document.querySelector('.controls').getBoundingClientRect();
+            const controlsBottom = controlsRect.bottom;
+            const footerHeight = 40; 
+            const availableHeight = window.innerHeight - controlsBottom - footerHeight - padding; 
+            
+            // 4. Calculate Table Natural Size
+            const tableW = table.offsetWidth;
+            const tableH = table.offsetHeight;
+            
+            // 5. Determine Scale
+            const scaleX = availableWidth / tableW;
+            const scaleY = availableHeight / tableH;
+            
+            // Always pick the smaller scale to ensure it fits completely
+            const scale = Math.min(scaleX, scaleY);
+            
+            // Cap scale at 1.5
+            const finalScale = Math.min(scale, 1.5); 
+            
+            // 6. Apply Transform
+            scrollContainer.style.transform = `scale(${finalScale})`;
+            scrollContainer.style.width = `${tableW}px`; // Lock width so margin:auto works on wrapper
+            
+        } else {
+            // --- RESET TO NORMAL ---
+            document.body.classList.remove('fit-mode');
+            container.classList.remove('fit-active');
+            if(btn) {
+                btn.classList.remove('active');
+                btn.innerHTML = `
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                    Fit to Screen (16:9)
+                `;
+            }
+            
+            scrollContainer.style.transform = '';
+            scrollContainer.style.width = '';
+            scrollContainer.style.marginLeft = '';
+            
+            // Restore sticky
+            const stickies = document.querySelectorAll('.no-sticky');
+            stickies.forEach(el => el.classList.remove('no-sticky'));
+            
+            setTimeout(adjustStickyHeaders, 50);
+        }
+    }
+
+    window.addEventListener('load', adjustStickyHeaders);
+    window.addEventListener('resize', () => {
+        if(document.body.classList.contains('fit-mode')) {
+            toggleFit(null, true);
+        } else {
+            adjustStickyHeaders();
+        }
+    });
+</script>
+
+</body>
+</html>
